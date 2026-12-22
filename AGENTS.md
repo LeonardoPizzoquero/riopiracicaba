@@ -39,6 +39,7 @@ pip install -e ".[mcp,dev]"
 | `training/` | builds the dataset and trains (needs PyTorch) |
 | `site/` | the public page ([its README](site/README.md)) |
 | `.github/workflows/live.yml`, `score.yml` | the hourly forecast and the daily score |
+| `.github/workflows/clock.yml` | asks for a forecast every half hour, because the schedule of GitHub is not reliable |
 
 ## Conventions
 

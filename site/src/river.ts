@@ -83,7 +83,7 @@ export function outlook(latest: Forecast, status: Status, now: number): string {
   const start = parseTime(latest.hour);
   const read = `Leitura das ${hourName(start)}, ${age(latest, now)}.`.replace('das 1h', 'da 1h');
   if (status === 'stale') {
-    return `${read} Os sensores ou a previsão pararam de responder, então não dá para saber como ele está agora.`;
+    return `${read} Sem dados novos desde então.`;
   }
   const { '6': six, '12': twelve } = latest.day_old;
   const later = [start + 6 * HOUR, start + 12 * HOUR].map(atHour);
