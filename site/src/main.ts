@@ -105,6 +105,10 @@ async function refresh() {
   const alert = notice(latest, status);
   find('aviso').textContent = alert ?? 'Isto é um experimento, não um alerta oficial.';
 
+  // The numbers first: the painting may take long on a phone.
+  drawChart(find('grafico'), points, latest, fresh);
+  showChecks(log, points);
+
   scene ??= await startScene(stage, find<HTMLCanvasElement>('agua'), latest.level).catch(() => undefined);
   scene?.setLevel(latest.level);
   const range = find('faixa');
@@ -121,8 +125,6 @@ async function refresh() {
     range.style.height = `${scene.y(latest.level) - top}px`;
   };
   place();
-  drawChart(find('grafico'), points, latest, fresh);
-  showChecks(log, points);
 }
 
 function failed() {
