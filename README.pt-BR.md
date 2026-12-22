@@ -52,7 +52,7 @@ riopiracicaba now          # a previsão; --json mostra todos os números
 riopiracicaba mcp          # serve a previsão para agentes de IA
 ```
 
-Cada previsão leva cerca de meio minuto, quase tudo esperando os serviços públicos. Para agentes, há um
+No Mac, o LightGBM também precisa de `brew install libomp`. Cada previsão leva cerca de meio minuto, quase tudo esperando os serviços públicos. Para agentes, há um
 [`llms.txt`](llms.txt) e uma [skill](skills/riopiracicaba/SKILL.md).
 
 ## Como funciona

@@ -36,6 +36,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: Install the OpenMP library that LightGBM needs
+        if: runner.os == 'macOS'
+        run: brew install libomp
       - run: pip install -e ".[mcp,dev]"
       - run: pytest --cov
 

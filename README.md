@@ -61,7 +61,7 @@ from riopiracicaba import Model, forecast, local_now, snapshot
 forecast(Model(), snapshot(), local_now())
 ```
 
-A forecast takes about half a minute, most of it waiting for the public services. For agents there are an
+On a Mac, LightGBM also needs `brew install libomp`. A forecast takes about half a minute, most of it waiting for the public services. For agents there are an
 [`llms.txt`](llms.txt) and a [skill](skills/riopiracicaba/SKILL.md).
 
 ## How it works
