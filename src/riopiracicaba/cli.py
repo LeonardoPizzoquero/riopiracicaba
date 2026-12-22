@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
@@ -21,14 +22,26 @@ from riopiracicaba.stations import GAUGES, MAIN
 NOTICE = "Experimento, não é alerta oficial. Em emergência, siga a Defesa Civil: 199."
 
 
+RECENT_DAYS = 7
+
+
+def recent(level: pd.Series, hour: pd.Timestamp) -> dict[str, Any]:
+    """The hourly level of the last week, for the site. A missing hour is null."""
+    last = level[hour - pd.Timedelta(days=RECENT_DAYS) : hour]
+    values = [None if pd.isna(value) else round(float(value), 2) for value in last]
+    return {"first_hour": last.index[0].isoformat(), "level": values}
+
+
 def write_live(folder: Path, now_is: Snapshot, issued_at: dt.datetime) -> bool:
-    """Log the forecast and refresh `latest.json` and `latest.svg`. False if this hour was already there."""
+    """Log the forecast and refresh the files of the site. False if this hour was already there."""
     record = forecast(Model(), now_is, issued_at)
     if not append(folder, record):
         return False
     (folder / "latest.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     level = now_is.hours["day_old"].level[MAIN]
     (folder / "latest.svg").write_text(picture(level, record), encoding="utf-8", newline="\n")
+    week = json.dumps(recent(level, now_is.hour))
+    (folder / "recent.json").write_text(week + "\n", encoding="utf-8")
     return True
 
 

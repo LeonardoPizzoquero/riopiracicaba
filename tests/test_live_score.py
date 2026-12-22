@@ -157,7 +157,11 @@ def test_the_command_line(
     assert cli.main(["live", str(tmp_path)]) == 0
     assert cli.main(["live", str(tmp_path)]) == 0
     assert "already logged" in capsys.readouterr().out
-    assert {p.name for p in tmp_path.iterdir()} == {"forecasts-2026-03.jsonl", "latest.json", "latest.svg"}
+    names = {"forecasts-2026-03.jsonl", "latest.json", "latest.svg", "recent.json"}
+    assert {p.name for p in tmp_path.iterdir()} == names
+    week = json.loads((tmp_path / "recent.json").read_text(encoding="utf-8"))
+    assert week["first_hour"] == "2026-03-03T12:00:00"
+    assert len(week["level"]) == 7 * 24 + 1
     monkeypatch.setattr(
         cli,
         "state_readings",
