@@ -1,0 +1,29 @@
+name: clock
+
+# GitHub starts scheduled jobs late or not at all. This one keeps the time by itself: it waits half an hour, asks for a
+# forecast and for the next clock. The wait is the timer of the `clock` environment, so no machine sits idle.
+on:
+  schedule:
+    - cron: "27 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: clock
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Ask for the next clock
+        run: gh workflow run clock.yml
+      - name: Ask for a forecast
+        run: gh workflow run live.yml
