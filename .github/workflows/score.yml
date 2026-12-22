@@ -1,0 +1,52 @@
+name: live score
+
+# Once a day, compares the forecasts of the live test with what the river did.
+on:
+  schedule:
+    - cron: "47 9 * * *"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: First day, such as 2027-01-01
+        default: "2027-01-01"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: live
+          path: live
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install .
+      - name: Score
+        env:
+          SINCE: ${{ inputs.since || '2027-01-01' }}
+        run: |
+          if [ "$(date -u +%F)" \< "$SINCE" ]; then echo "the test has not started"; exit 0; fi
+          riopiracicaba score live --since "$SINCE" --until 2027-03-31 > score.json
+          cat score.json
+          mv score.json live/
+      - name: Commit the score
+        working-directory: live
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "score of the live test"
+          git push -q

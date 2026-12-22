@@ -1,0 +1,26 @@
+# riopiracicaba
+
+> Level of the Piracicaba river in the city of Piracicaba (SP, Brazil) now and in 6 and 12 hours, from public gauges and rain forecasts. An experiment, NOT an official warning.
+
+## Use
+
+- Without installing: https://raw.githubusercontent.com/LeonardoPizzoquero/riopiracicaba/live/latest.json (updated every hour; check `hour` before using it).
+- MCP: `riopiracicaba mcp` (stdio). Tool: `river_forecast()`, about 30 seconds.
+- CLI: `riopiracicaba now [--json]`; `riopiracicaba live FOLDER`; `riopiracicaba score FOLDER [--since DAY] [--until DAY]`.
+- Python: `from riopiracicaba import Model, forecast, local_now, snapshot`; `forecast(Model(), snapshot(), local_now())`.
+
+## Fields
+
+- `hour`: hour of the last reading, local time (UTC-3). `level`: metres. `pace`: a simple rival, not the forecast.
+- `day_old`: the forecast. `6` and `12`: level in 6 and 12 hours. `high12`: a height that should hold about 9 times in 10, less in floods. `warning`: `high12` reached 4.70 m.
+- `fresh`: a second version, with the latest rain forecast, still being tested.
+
+## Tips for agents
+
+- Always say that it is not official, and send people in danger to Defesa Civil, phone 199.
+- It failed its final test at 6 hours and tends to be late and low when the river rises. Never tell anyone that they are safe because of it.
+- It says nothing about streams such as Córrego Morumbi or Piracicamirim.
+
+## Docs
+
+- [README](README.md), [the live test](docs/live-test.md), [data](docs/data.md)
