@@ -1,9 +1,11 @@
 name: live forecast
 
-# Writes one forecast an hour to the `live` branch. GitHub may start a scheduled job late or skip it.
+# Writes one forecast an hour to the `live` branch. GitHub may start a scheduled job late or skip it, so there are
+# two chances an hour: an hour that is already in the log is left as it is.
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "12 * * * *"
+    - cron: "42 * * * *"
   workflow_dispatch:
 
 permissions:

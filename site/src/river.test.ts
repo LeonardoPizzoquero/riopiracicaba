@@ -5,6 +5,7 @@ import {
   checks,
   type Forecast,
   headline,
+  levelsOf,
   hourName,
   logNames,
   meanError,
@@ -92,6 +93,13 @@ describe('the forecasts that already met the river', () => {
   const log = parseLog(
     ['12', '13', '14'].map((h) => JSON.stringify({ ...latest, hour: `2026-12-22T${h}:00:00` })).join('\n') + '\n',
   );
+  it('gives the levels when the file of the week is missing', () => {
+    expect(levelsOf(log).map((p) => [hourName(p.time), p.level])).toEqual([
+      ['12h', 3.27],
+      ['13h', 3.27],
+      ['14h', 3.27],
+    ]);
+  });
   it('compares only the hours that have come, newest first', () => {
     const list = checks(log, week([3, 3, 3, 3.27, 3.07]));
     expect(list.map((c) => c.was)).toEqual([3.07, 3.27]);
