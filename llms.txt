@@ -23,4 +23,5 @@
 
 ## Docs
 
+- [The page for people](https://riopiracicaba.leonardopizzoquero.dev), in Portuguese
 - [README](README.md), [the live test](docs/live-test.md), [data](docs/data.md)

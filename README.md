@@ -13,7 +13,7 @@ a forecast is computed from public gauges and rain forecasts, and committed here
 
 ![The river in the last 3 days and the forecast for the next 12 hours](https://raw.githubusercontent.com/LeonardoPizzoquero/riopiracicaba/live/latest.svg)
 
-All the forecasts are in the [`live` branch](https://github.com/LeonardoPizzoquero/riopiracicaba/tree/live).
+For people, there is a [page in Portuguese](https://riopiracicaba.leonardopizzoquero.dev). All the forecasts are in the [`live` branch](https://github.com/LeonardoPizzoquero/riopiracicaba/tree/live).
 
 ## Results
 
