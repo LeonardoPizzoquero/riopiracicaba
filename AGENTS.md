@@ -46,7 +46,8 @@ pip install -e ".[mcp,dev]"
 - **Never look ahead**: row `t` uses what had arrived by `t`. `test_inputs_do_not_look_at_the_future` guards this.
 - **A logged forecast is never edited**, in the code or by hand.
 - **Never official**: every output for people carries the notice and the phone of Defesa Civil.
-- **No readings in the repository**. Tests use a made-up river.
+- **No raw readings in the repository**; `recent.json` in the `live` branch has only the hourly level of the last week,
+  for the site. Tests use a made-up river.
 - **English only in code**; Portuguese in what people read and in `README.pt-BR.md`.
 - Types: full annotations; `mypy --strict` must pass. Conventional Commits.
 
