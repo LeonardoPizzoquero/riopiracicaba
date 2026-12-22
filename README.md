@@ -39,8 +39,8 @@ late. The model that runs live was trained again until 22 December 2026, and is 
 **January to March 2027**: [the rule](docs/live-test.md) is already written.
 
 <p>
-<img src="docs/december-2026.png" width="49%" alt="The flood of December 2026: the river peaks at 6.30 m and the forecast made 6 hours before follows it about 3 hours late on the rise">
-<img src="docs/rain-forecast.png" width="49%" alt="Rain in the 24 hours before each flood: forecast 16, 16 and 21 mm; measured 56, 37 and 52 mm">
+<img src="docs/december-2026.en.png" width="49%" alt="The flood of December 2026: the river peaks at 6.30 m and the forecast made 6 hours before follows it about 3 hours late on the rise">
+<img src="docs/rain-forecast.en.png" width="49%" alt="Rain in the 24 hours before each flood: forecast 16, 16 and 21 mm; measured 56, 37 and 52 mm">
 </p>
 
 **Why it is late:** the rain. In the 24 hours before each flood, the forecasts from the day before said less than half
