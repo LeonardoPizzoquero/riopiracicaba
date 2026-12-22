@@ -10,7 +10,7 @@ com sensores públicos e previsões de chuva, e gravada aqui antes de o rio resp
 
 ![O rio nos últimos 3 dias e a previsão para as próximas 12 horas](https://raw.githubusercontent.com/LeonardoPizzoquero/riopiracicaba/live/latest.svg)
 
-Todas as previsões estão no [ramo `live`](https://github.com/LeonardoPizzoquero/riopiracicaba/tree/live).
+Para acompanhar pelo celular, há uma [página](https://riopiracicaba.leonardopizzoquero.dev). Todas as previsões estão no [ramo `live`](https://github.com/LeonardoPizzoquero/riopiracicaba/tree/live).
 
 ## Resultados
 

@@ -1,0 +1,32 @@
+{
+  "name": "riopiracicaba-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The level of the Piracicaba river and its forecast, on one page.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

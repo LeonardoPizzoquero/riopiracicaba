@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rio Piracicaba: o nível agora e nas próximas 12 horas</title>
+    <meta
+      name="description"
+      content="Quanto o rio Piracicaba está medindo, quanto deve medir em 6 e 12 horas e quanto essa previsão costuma errar. Um experimento, não um alerta oficial."
+    />
+    <link rel="canonical" href="https://riopiracicaba.leonardopizzoquero.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/margem.webp" />
+    <meta name="theme-color" content="#16210f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://riopiracicaba.leonardopizzoquero.dev/" />
+    <meta property="og:title" content="Rio Piracicaba: o nível agora e nas próximas 12 horas" />
+    <meta property="og:description" content="Um experimento, não um alerta oficial." />
+    <meta property="og:image" content="https://riopiracicaba.leonardopizzoquero.dev/og.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <p class="oficial">
+      <strong id="aviso">Isto é um experimento, não um alerta oficial.</strong>
+      <span>Em perigo, ligue <a href="tel:199">199</a>, Defesa Civil.</span>
+    </p>
+    <main>
+      <section class="cena" id="cena">
+        <img class="margem" src="/margem.webp" alt="" />
+        <canvas id="agua" aria-hidden="true"></canvas>
+        <div class="fala">
+          <h1 id="nivel" aria-live="polite">O rio Piracicaba agora</h1>
+          <p id="previsao">Lendo os sensores.</p>
+        </div>
+        <div id="marcas" hidden>
+          <p class="marca" data-metros="4.7">4,70 m, a água sai da margem</p>
+          <p class="marca" data-metros="6.3">6,30 m em 7 de dezembro de 2026</p>
+        </div>
+        <div class="faixa" id="faixa" hidden><span id="faixa-texto"></span></div>
+      </section>
+
+      <div class="fundo">
+        <section class="semana">
+          <h2>A última semana</h2>
+          <ul class="legenda">
+            <li class="river">Medido</li>
+            <li class="next">Previsto</li>
+            <li class="range">Até onde pode chegar</li>
+          </ul>
+          <div id="grafico" class="grafico"></div>
+        </section>
+
+        <section class="placar">
+          <div>
+            <h2>O que ele previu e o que o rio fez</h2>
+            <p>
+              A cada hora, uma previsão é gravada em público antes de o rio responder, e ninguém mexe nela depois. Aqui
+              estão as mais recentes, feitas 6 horas antes.
+            </p>
+            <p id="checks-mean"></p>
+            <p>
+              Com o rio baixo e parado, acertar é fácil. O teste de verdade é a cheia: nas três do fim de 2026, o modelo
+              avisou de 3 a 5 horas antes, mas
+              <a href="https://github.com/LeonardoPizzoquero/riopiracicaba#results">reprovou na regra</a> que nós mesmos
+              escrevemos. De janeiro a março de 2027, ele é
+              <a href="https://github.com/LeonardoPizzoquero/riopiracicaba/blob/main/docs/live-test.md"
+                >julgado de novo</a
+              >.
+            </p>
+          </div>
+          <div>
+            <p id="checks-empty">As primeiras previsões ainda não venceram. Volte em algumas horas.</p>
+            <table id="checks-table" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Para</th>
+                  <th scope="col">Previu</th>
+                  <th scope="col">Deu</th>
+                  <th scope="col">Erro</th>
+                </tr>
+              </thead>
+              <tbody id="checks"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sensor">
+          <figure>
+            <img
+              src="/monte-alegre.webp"
+              width="1600"
+              height="1026"
+              loading="lazy"
+              alt="Aquarela de uma fazenda entre morros, com cercas, casas de telha e árvores secas. Embaixo, à mão: Monte Alegre, fazenda na margem esquerda do rio Piracicaba."
+            />
+            <figcaption>
+              Miguelzinho Dutra, <cite>Monte Alegre</cite>, 1845. Museu Republicano “Convenção de Itu”.
+            </figcaption>
+          </figure>
+          <div>
+            <h2>Um sensor faz falta rio acima</h2>
+            <p>
+              Perto de Monte Alegre, um sensor da ANA mostrava a água cerca de uma hora antes de ela chegar ao centro.
+              Ele não envia dados desde outubro de 2025.
+            </p>
+            <p>
+              O outro problema é a chuva. Nas 24 horas antes das cheias de 2026, a previsão do dia anterior deu menos da
+              metade do que caiu, e por isso o modelo costuma se atrasar quando o rio sobe.
+            </p>
+          </div>
+        </section>
+
+        <section class="limites">
+          <h2>O que esta página não sabe</h2>
+          <dl>
+            <div>
+              <dt>Os córregos</dt>
+              <dd>
+                O Morumbi e o Piracicamirim enchem em minutos e não têm sensor público de nível. Eles podem alagar com o
+                rio baixo.
+              </dd>
+            </div>
+            <div>
+              <dt>Barragens e lagoas</dt>
+              <dd>Ela não sabe quando uma comporta abre nem quando uma represa se rompe.</dd>
+            </div>
+            <div>
+              <dt>A sua rua</dt>
+              <dd>
+                O nível de 4,70 m é o que a imprensa cita para a Rua do Porto. Cada trecho da margem tem a sua altura.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <footer>
+          <p>
+            Feito por <a href="https://www.leonardopizzoquero.dev/pt-br">Leonardo Pizzoquero</a>.
+            <a href="https://www.leonardopizzoquero.dev/pt-br/blog/riopiracicaba">Como o modelo funciona</a> e
+            <a href="https://github.com/LeonardoPizzoquero/riopiracicaba">código aberto</a>.
+          </p>
+          <p>
+            Leituras da ANA e da SP Águas. Previsão de chuva do <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY
+            4.0. No topo, <cite>Paisagem Fluvial</cite>, de Almeida Júnior, 1899; a água é desenhada na altura da última
+            leitura.
+          </p>
+        </footer>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

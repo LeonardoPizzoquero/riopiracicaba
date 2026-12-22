@@ -37,6 +37,7 @@ pip install -e ".[mcp,dev]"
 | `src/riopiracicaba/live.py`, `chart.py`, `score.py` | the forecast, its picture, and its judgement |
 | `src/riopiracicaba/cli.py`, `mcp_server.py` | CLI and MCP tool |
 | `training/` | builds the dataset and trains (needs PyTorch) |
+| `site/` | the public page ([its README](site/README.md)) |
 | `.github/workflows/live.yml`, `score.yml` | the hourly forecast and the daily score |
 
 ## Conventions
