@@ -84,8 +84,7 @@ function showChecks(log: Forecast[], points: Point[]) {
       }),
   );
   if (list.length > 1) {
-    const count = `${list.length} previsões da última semana`;
-    find('checks-mean').textContent = `Nas ${count}, o erro médio foi de ${centimetres(meanError(list))}.`;
+    find('checks-mean').textContent = `Erro médio na última semana: ${centimetres(meanError(list))}.`;
   }
 }
 
@@ -129,8 +128,8 @@ async function refresh() {
 
 function failed() {
   document.documentElement.dataset.status = 'stale';
-  find('nivel').textContent = 'Não consegui ler o rio agora';
-  find('previsao').textContent = 'Os dados não carregaram. Confira a sua conexão e recarregue a página.';
+  find('nivel').textContent = 'Dados indisponíveis';
+  find('previsao').textContent = 'Verifique a conexão ou tente de novo em alguns minutos.';
 }
 
 void refresh().catch(failed);

@@ -53,30 +53,18 @@
 
         <section class="placar">
           <div>
-            <h2>O que ele previu e o que o rio fez</h2>
-            <p>
-              A cada hora, uma previsão é gravada em público antes de o rio responder, e ninguém mexe nela depois. Aqui
-              estão as mais recentes, feitas 6 horas antes.
-            </p>
+            <h2>Previsto e medido</h2>
+            <p>Previsões feitas 6 horas antes.</p>
             <p id="checks-mean"></p>
-            <p>
-              Com o rio baixo e parado, acertar é fácil. O teste de verdade é a cheia: nas três do fim de 2026, o modelo
-              avisou de 3 a 5 horas antes, mas
-              <a href="https://github.com/LeonardoPizzoquero/riopiracicaba#results">reprovou na regra</a> que nós mesmos
-              escrevemos. De janeiro a março de 2027, ele é
-              <a href="https://github.com/LeonardoPizzoquero/riopiracicaba/blob/main/docs/live-test.md"
-                >julgado de novo</a
-              >.
-            </p>
           </div>
           <div>
-            <p id="checks-empty">As primeiras previsões ainda não venceram. Volte em algumas horas.</p>
+            <p id="checks-empty">Ainda sem previsões para comparar.</p>
             <table id="checks-table" hidden>
               <thead>
                 <tr>
-                  <th scope="col">Para</th>
-                  <th scope="col">Previu</th>
-                  <th scope="col">Deu</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Previsto</th>
+                  <th scope="col">Medido</th>
                   <th scope="col">Erro</th>
                 </tr>
               </thead>
@@ -85,65 +73,63 @@
           </div>
         </section>
 
-        <section class="sensor">
+        <section class="limites">
+          <h2>Limites do modelo</h2>
+          <dl>
+            <div>
+              <dt>Subida rápida</dt>
+              <dd>O erro cresce nas cheias. Nas três do fim de 2026, o aviso saiu de 3 a 5 horas antes.</dd>
+            </div>
+            <div>
+              <dt>Chuva</dt>
+              <dd>Depende da previsão de chuva, que nessas cheias deu menos da metade do que caiu.</dd>
+            </div>
+            <div>
+              <dt>Precisão</dt>
+              <dd>
+                Em 6 horas, erra 17% menos que um método simples; a meta é 20%.
+                <a href="https://github.com/LeonardoPizzoquero/riopiracicaba/blob/main/docs/live-test.md">Novo teste</a>
+                de janeiro a março de 2027.
+              </dd>
+            </div>
+            <div>
+              <dt>Sensor parado</dt>
+              <dd>O sensor perto de Monte Alegre, rio acima, está sem dados desde outubro de 2025.</dd>
+            </div>
+            <div>
+              <dt>Fora do cálculo</dt>
+              <dd>Córregos, como o Morumbi e o Piracicamirim, abertura de comportas e rompimento de represas.</dd>
+            </div>
+            <div>
+              <dt>Margem</dt>
+              <dd>4,70 m é a referência da imprensa para a Rua do Porto. A altura varia em cada trecho.</dd>
+            </div>
+          </dl>
           <figure>
             <img
               src="/monte-alegre.webp"
               width="1600"
               height="1026"
               loading="lazy"
-              alt="Aquarela de uma fazenda entre morros, com cercas, casas de telha e árvores secas. Embaixo, à mão: Monte Alegre, fazenda na margem esquerda do rio Piracicaba."
+              alt="Aquarela de uma fazenda entre morros, com cercas, casas de telha e árvores secas."
             />
             <figcaption>
-              Miguelzinho Dutra, <cite>Monte Alegre</cite>, 1845. Museu Republicano “Convenção de Itu”.
+              <cite>Monte Alegre</cite>, na margem esquerda do Piracicaba. Miguelzinho Dutra, 1845. Museu Republicano
+              “Convenção de Itu”.
             </figcaption>
           </figure>
-          <div>
-            <h2>Um sensor faz falta rio acima</h2>
-            <p>
-              Perto de Monte Alegre, um sensor da ANA mostrava a água cerca de uma hora antes de ela chegar ao centro.
-              Ele não envia dados desde outubro de 2025.
-            </p>
-            <p>
-              O outro problema é a chuva. Nas 24 horas antes das cheias de 2026, a previsão do dia anterior deu menos da
-              metade do que caiu, e por isso o modelo costuma se atrasar quando o rio sobe.
-            </p>
-          </div>
-        </section>
-
-        <section class="limites">
-          <h2>O que esta página não sabe</h2>
-          <dl>
-            <div>
-              <dt>Os córregos</dt>
-              <dd>
-                O Morumbi e o Piracicamirim enchem em minutos e não têm sensor público de nível. Eles podem alagar com o
-                rio baixo.
-              </dd>
-            </div>
-            <div>
-              <dt>Barragens e lagoas</dt>
-              <dd>Ela não sabe quando uma comporta abre nem quando uma represa se rompe.</dd>
-            </div>
-            <div>
-              <dt>A sua rua</dt>
-              <dd>
-                O nível de 4,70 m é o que a imprensa cita para a Rua do Porto. Cada trecho da margem tem a sua altura.
-              </dd>
-            </div>
-          </dl>
         </section>
 
         <footer>
           <p>
-            Feito por <a href="https://www.leonardopizzoquero.dev/pt-br">Leonardo Pizzoquero</a>.
-            <a href="https://www.leonardopizzoquero.dev/pt-br/blog/riopiracicaba">Como o modelo funciona</a> e
-            <a href="https://github.com/LeonardoPizzoquero/riopiracicaba">código aberto</a>.
+            <a href="https://www.leonardopizzoquero.dev/pt-br/blog/riopiracicaba">Sobre o projeto</a>,
+            <a href="https://github.com/LeonardoPizzoquero/riopiracicaba">código</a> e
+            <a href="https://github.com/LeonardoPizzoquero/riopiracicaba/tree/live">todas as previsões</a>. Feito por
+            <a href="https://www.leonardopizzoquero.dev/pt-br">Leonardo Pizzoquero</a>.
           </p>
           <p>
-            Leituras da ANA e da SP Águas. Previsão de chuva do <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY
-            4.0. No topo, <cite>Paisagem Fluvial</cite>, de Almeida Júnior, 1899; a água é desenhada na altura da última
-            leitura.
+            Dados: ANA, SP Águas e <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Pintura do topo:
+            <cite>Paisagem Fluvial</cite>, Almeida Júnior, 1899.
           </p>
         </footer>
       </div>

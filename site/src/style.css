@@ -256,17 +256,18 @@ h1 {
   pointer-events: none;
 }
 
-.placar,
-.sensor {
+.placar {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 2rem clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 1.6rem clamp(2rem, 6vw, 6rem);
   align-items: start;
 }
-.placar p,
-.sensor p {
-  margin-top: 1.1rem;
-  max-width: 34rem;
+.placar p {
+  margin-top: 0.7rem;
+  color: var(--areia-2);
+}
+#checks-mean {
+  color: var(--areia);
 }
 #checks-empty {
   margin: 0;
@@ -295,14 +296,16 @@ td:last-child {
   font-weight: 640;
 }
 
-.sensor {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: center;
+.limites figure {
+  margin-top: clamp(2.6rem, 6vw, 5rem);
 }
-.sensor img {
+.limites img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: 50% 62%;
 }
 figcaption {
   margin-top: 0.6rem;
@@ -311,7 +314,7 @@ figcaption {
 }
 .limites dl {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1.6rem 3rem;
   margin-top: 1.6rem;
 }
@@ -364,8 +367,10 @@ footer p + p {
   .marca[data-metros='6.3'] {
     display: none;
   }
-  .placar,
-  .sensor {
+  .placar {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .limites img {
+    aspect-ratio: 4 / 3;
   }
 }
