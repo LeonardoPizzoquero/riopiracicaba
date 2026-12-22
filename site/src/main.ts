@@ -8,6 +8,7 @@ import {
   dayName,
   type Forecast,
   headline,
+  levelsOf,
   logNames,
   meanError,
   metres,
@@ -41,13 +42,14 @@ const read = async (name: string): Promise<string> => {
 async function readAll(now: number): Promise<{ latest: Forecast; points: Point[]; log: Forecast[] }> {
   const [latest, recent, ...logs] = await Promise.all([
     read('latest.json'),
-    read('recent.json'),
+    read('recent.json').catch(() => null),
     ...logNames(now).map((name) => read(name).catch(() => '')),
   ]);
+  const log = logs.flatMap((text) => parseLog(text ?? ''));
   return {
     latest: JSON.parse(latest ?? '') as Forecast,
-    points: parseRecent(JSON.parse(recent ?? '')),
-    log: logs.flatMap(parseLog),
+    points: recent ? parseRecent(JSON.parse(recent)) : levelsOf(log),
+    log,
   };
 }
 

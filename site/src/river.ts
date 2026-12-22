@@ -46,6 +46,10 @@ export function parseRecent(file: { first_hour: string; level: (number | null)[]
   return file.level.flatMap((level, i) => (level === null ? [] : [{ time: start + i * HOUR, level }]));
 }
 
+/** Without the file of the last week, the log still has the level of each forecast. */
+export const levelsOf = (log: Forecast[]): Point[] =>
+  log.map((entry) => ({ time: parseTime(entry.hour), level: entry.level }));
+
 export function statusOf(latest: Forecast, now: number): Status {
   if (now - parseTime(latest.hour) > STALE_HOURS * HOUR) return 'stale';
   if (latest.level >= FLOOD) return 'flood';
