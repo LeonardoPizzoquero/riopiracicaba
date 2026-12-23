@@ -16,13 +16,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from riopiracicaba.archive import STATE_NUMBERS, by_day
 from riopiracicaba.clean import hourly_level, plausible, to_hours
 from riopiracicaba.sources import ANA, OPEN_METEO, download, parse_ana, parse_forecast
-from riopiracicaba.stations import DOWNSTREAM, FAR, GAUGES, MAIN, NEAR, WEATHER_MODELS
+from riopiracicaba.stations import ANA_GAUGES, DOWNSTREAM, FAR, MAIN, NEAR, STATE_GAUGES, WEATHER_MODELS
 
 START = pd.Timestamp("2015-07-20")
 FIRST_FORECAST = 2024
 """Open-Meteo keeps the forecasts as they were issued from January 2024."""
+FIRST_STATE_YEAR = 2016
+DRY_MONTHS = (7, 8)
+"""Skipped in past years: a day is a request, and there is no high water in them."""
 REANALYSIS = "https://archive-api.open-meteo.com/v1/archive"
 
 
@@ -35,7 +39,7 @@ def cached(path: Path, url: str) -> str:
 
 def readings(cache: Path, last: dt.date) -> dict[str, pd.DataFrame]:
     tables = {}
-    for gauge in GAUGES:
+    for gauge in ANA_GAUGES:
         years = []
         for year in range(2015, last.year + 1):
             until = min(dt.date(year, 12, 31), last)
@@ -46,6 +50,27 @@ def readings(cache: Path, last: dt.date) -> dict[str, pd.DataFrame]:
         table = pd.concat(years)
         tables[gauge.code] = table[~table.index.duplicated()].loc["2015-07-01":]
     return tables
+
+
+def state_levels(cache: Path, last: dt.date) -> dict[str, pd.DataFrame]:
+    """The gauges of the state, month by month. Takes a few hours the first time."""
+    months = []
+    for year in range(FIRST_STATE_YEAR, last.year + 1):
+        for month in range(1, 13):
+            first = dt.date(year, month, 1)
+            if first > last or (year < last.year and month in DRY_MONTHS):
+                continue
+            path = cache / f"state-{first:%Y-%m}.csv.gz"
+            if not path.exists():
+                end = (first + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)
+                rows = pd.concat(by_day(STATE_NUMBERS, first, min(end, last)))
+                rows.rename("value").reset_index().to_csv(path, index=False)
+            months.append(pd.read_csv(path, parse_dates=["time"]))
+    table = pd.concat(months).drop_duplicates(["number", "time"]).set_index(["number", "time"])["value"]
+    return {
+        gauge.code: pd.DataFrame({"level": table.loc[gauge.level_id].sort_index() / 100})
+        for gauge in STATE_GAUGES
+    }
 
 
 def weather(
@@ -123,11 +148,11 @@ def target(raw: pd.Series, downstream: pd.Series, hours: pd.DatetimeIndex) -> pd
 def main() -> None:
     cache, last = Path(sys.argv[1]), dt.date.fromisoformat(sys.argv[2])
     cache.mkdir(parents=True, exist_ok=True)
-    tables = readings(cache, last)
+    tables = readings(cache, last) | state_levels(cache, last)
     end = tables[MAIN]["level"].last_valid_index().floor("h")
     hours = pd.date_range(START, end, freq="1h")
     data = to_hours(tables, forecast(cache, last, hours), hours)
-    below = next(g for g in GAUGES if g.code == DOWNSTREAM)
+    below = next(g for g in ANA_GAUGES if g.code == DOWNSTREAM)
     there = hourly_level(plausible(tables[DOWNSTREAM]["level"], below.lowest, below.highest), hours)
     truth = target(tables[MAIN]["level"], there, hours)
     (cache / "dataset.pkl").write_bytes(pickle.dumps({"hours": data, "target": truth}))

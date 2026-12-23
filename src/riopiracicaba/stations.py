@@ -37,7 +37,7 @@ class Gauge:
     """Hours that its readings take to arrive. The model is trained with the same delay."""
 
 
-GAUGES = (
+ANA_GAUGES = (
     Gauge("62580600", "Jaguari", "Extrema", None, None, None, 9),
     Gauge("62606000", "Jaguari", "Pedreira", 0.64, 10.52, 9551, 15261),
     Gauge("62681000", "Atibaia", "Campinas", -0.16, 9.78, 9521, 15240),
@@ -47,6 +47,22 @@ GAUGES = (
     Gauge("62707500", "Piracicaba", "Piracicaba (Luiz de Queiroz)", -1.0, 9.59, 15232, 446),
     Gauge(DOWNSTREAM, "Piracicaba", "Ártemis", 0.02, 9.0, 14878, None),
 )
+UPSTREAM = "s814"
+"""Level at Santa Bárbara d'Oeste, 4 to 5 hours above the city. The model owes it most of its skill."""
+
+STATE_GAUGES = (
+    Gauge(UPSTREAM, "Piracicaba", "Santa Bárbara d'Oeste", 489.0, 501.0, 814, None, delay=0),
+    Gauge("s638", "Piracicaba", "Americana (Aimaratá)", 0.0, 10.0, 638, None, delay=0),
+    Gauge("s29695", "Ribeirão Quilombo", "Americana (Carioba)", 5.0, 15.0, 29695, None, delay=0),
+    Gauge("s834", "Ribeirão Quilombo", "Sumaré", 0.5, 8.0, 834, None, delay=0),
+    Gauge("s838", "Ribeirão Quilombo", "Americana (Av. Saudade)", 0.5, 10.0, 838, None, delay=0),
+    Gauge("s812", "Corumbataí", "Rio Claro", 555.0, 566.0, 812, None, delay=0),
+    Gauge("s841", "Corumbataí", "Piracicaba", -0.5, 10.0, 841, None, delay=0),
+    Gauge("s30917", "Corumbataí", "Rio Claro (Batovi)", 529.0, 541.0, 30917, None, delay=0),
+)
+"""Gauges of the state alone. Their readings arrive in about 10 minutes. Some give metres above the sea."""
+
+GAUGES = ANA_GAUGES + STATE_GAUGES
 LEVEL_GAUGES = tuple(g.code for g in GAUGES if g.level_id is not None)
 RAIN_GAUGES = tuple(g.code for g in GAUGES if g.rain_id is not None)
 

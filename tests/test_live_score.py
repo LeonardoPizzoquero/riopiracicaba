@@ -14,10 +14,10 @@ from riopiracicaba import cli, live, mcp_server
 from riopiracicaba.chart import picture, summary
 from riopiracicaba.clean import Hours
 from riopiracicaba.live import Snapshot, append, forecast, read_log, snapshot
-from riopiracicaba.model import Model
+from riopiracicaba.model import SETS, Model, choose_set
 from riopiracicaba.score import crossings, errors, report, warnings
 from riopiracicaba.sources import SourceError
-from riopiracicaba.stations import MAIN
+from riopiracicaba.stations import MAIN, STATE_GAUGES, UPSTREAM
 
 ISSUED = dt.datetime(2026, 3, 10, 12, 35)
 
@@ -43,12 +43,38 @@ def test_the_shipped_model_answers_for_many_hours(model: Model, hours: Hours) ->
     assert said["level12"].between(0.5, 9).all()
     one = model.predict(hours, at[-1:])
     pd.testing.assert_frame_equal(one, said.iloc[-1:], atol=1e-4)
+    assert (said["high12"] >= said["level"] - 0.6).all()
+
+
+def silent(hours: Hours, codes: list[str], since: pd.Timestamp) -> Hours:
+    level = hours.level.copy()
+    level.loc[since:, codes] = float("nan")
+    return Hours(level, hours.rain, hours.forecast)
+
+
+@pytest.mark.parametrize(
+    ("codes", "expected"),
+    [([], "full"), ([UPSTREAM], "no_upstream"), ([g.code for g in STATE_GAUGES], "ana_only")],
+)
+def test_each_silence_has_its_own_trees(model: Model, hours: Hours, codes: list[str], expected: str) -> None:
+    """The set changes at the hour of the silence, and what it does without does not matter."""
+    quiet = silent(hours, codes, END)
+    said = model.predict(quiet, pd.DatetimeIndex([END - pd.Timedelta("1h"), END]))
+    assert said["set"].tolist() == ["full", expected]
+    noisy = quiet.level.copy()
+    noisy.loc[: END - pd.Timedelta("1h"), list(SETS[expected])] += 1.0
+    again = model.predict(Hours(noisy, hours.rain, hours.forecast), pd.DatetimeIndex([END]))
+    pd.testing.assert_frame_equal(again, said.iloc[1:])
+
+
+def test_one_gauge_of_the_state_is_enough_to_leave_the_last_set(hours: Hours) -> None:
+    others = [g.code for g in STATE_GAUGES][:-1]
+    assert choose_set(silent(hours, others, END).level)[END] == "no_upstream"
 
 
 def test_no_reading_no_forecast(model: Model, hours: Hours) -> None:
-    assert model.predict(hours, pd.DatetimeIndex([END + pd.Timedelta("10h")])).isna().all().all()
-    with pytest.raises(ValueError, match="history"):
-        model.predict(hours, hours.level.index[:1])
+    said = model.predict(hours, pd.DatetimeIndex([END + pd.Timedelta("10h")]))
+    assert said.drop(columns="set").isna().all().all()
 
 
 @pytest.mark.usefixtures("network")
@@ -58,6 +84,7 @@ def test_a_forecast_from_the_newest_readings(model: Model) -> None:
     record = forecast(model, now_is, ISSUED)
     assert record["hour"] == "2026-03-10T12:00:00"
     assert record["silent_gauges"] == []
+    assert record["set"] == "full"
     assert record["level"] == pytest.approx(made_up_readings()[MAIN]["level"][END], abs=0.01)
     assert set(record["fresh"]) == {"6", "12", "high12", "warning"}
     json.dumps(record)

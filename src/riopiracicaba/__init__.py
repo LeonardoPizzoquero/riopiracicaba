@@ -5,4 +5,4 @@ from riopiracicaba.model import Model
 from riopiracicaba.sources import SourceError
 
 __all__ = ["Model", "SourceError", "forecast", "local_now", "snapshot"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

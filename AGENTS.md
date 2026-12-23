@@ -32,18 +32,18 @@ pip install -e ".[mcp,dev]"
 | `src/riopiracicaba/sources.py` | downloads from ANA, the state network and Open-Meteo |
 | `src/riopiracicaba/archive.py` | the last months of readings, kept in a file |
 | `src/riopiracicaba/clean.py` | raw readings into one row per hour |
-| `src/riopiracicaba/inputs.py` | inputs of the trees and of the network |
+| `src/riopiracicaba/inputs.py` | inputs of the trees |
 | `src/riopiracicaba/model.py`, `weights/` | the trained model |
 | `src/riopiracicaba/live.py`, `chart.py`, `score.py` | the forecast, its picture, and its judgement |
 | `src/riopiracicaba/cli.py`, `mcp_server.py` | CLI and MCP tool |
-| `training/` | builds the dataset and trains (needs PyTorch) |
+| `training/` | builds the dataset, trains, and measures by season |
 | `site/` | the public page ([its README](site/README.md)) |
 | `.github/workflows/live.yml`, `score.yml` | the hourly forecast and the daily score |
 | `.github/workflows/clock.yml` | asks for a forecast every half hour, because the schedule of GitHub is not reliable |
 
 ## Conventions
 
-- **Until 31 March 2027 the live test is running**: do not change weights, inputs, cleaning, gauges or thresholds. A bug
+- **From 1 January to 31 March 2027 the live test runs**: do not change weights, inputs, cleaning, gauges or thresholds. A bug
   that forces a change goes into `docs/live-test.md` with its date.
 - **Never look ahead**: row `t` uses what had arrived by `t`. `test_inputs_do_not_look_at_the_future` guards this.
 - **A logged forecast is never edited**, in the code or by hand.

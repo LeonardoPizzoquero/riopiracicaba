@@ -14,13 +14,13 @@ import pandas as pd
 from riopiracicaba.archive import HISTORY_DAYS, by_gauge, default_path, update
 from riopiracicaba.clean import Hours, to_hours
 from riopiracicaba.inputs import AHEAD, pace
-from riopiracicaba.model import HORIZONS, Model
+from riopiracicaba.model import HORIZONS, Model, choose_set
 from riopiracicaba.sources import SourceError, forecasts
 from riopiracicaba.stations import FLOOD_LEVEL, LEVEL_GAUGES, MAIN
 
 LOCAL = ZoneInfo("America/Sao_Paulo")
-RAIN_DAYS = 8
-"""Past days of rain forecasts: the network looks 5 days back."""
+RAIN_DAYS = 3
+"""Past days of rain forecasts: the inputs compare the last 24 hours with what fell."""
 OLDEST = pd.Timedelta(hours=6)
 """With older readings than this there is no forecast."""
 
@@ -64,6 +64,7 @@ def forecast(model: Model, now_is: Snapshot, issued_at: dt.datetime) -> Record:
         "model": model.version,
         "level": round(float(river[hour]), 2),
         "pace": {str(h): round(float(pace(river, h)[hour]), 2) for h in HORIZONS},
+        "set": str(choose_set(known.loc[at]).iloc[0]),
         "silent_gauges": [code for code in LEVEL_GAUGES if pd.isna(known[code][hour])],
     }
     for kind, hours in now_is.hours.items():

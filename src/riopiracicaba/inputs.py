@@ -2,18 +2,13 @@
 
 from __future__ import annotations
 
-import numpy as np
-import numpy.typing as npt
 import pandas as pd
 
 from riopiracicaba.clean import Hours
 from riopiracicaba.stations import MAIN
 
-Floats = npt.NDArray[np.float32]
-PAST = 120
-"""Hours of history that the network reads."""
-AHEAD = 24
-"""Hours of forecast rain that the network reads, and hours that it predicts."""
+AHEAD = 12
+"""Hours of forecast rain that the inputs read."""
 
 
 def pace(level: pd.Series, horizon: int) -> pd.Series:
@@ -57,43 +52,6 @@ def tree_inputs(hours: Hours, horizon: int) -> pd.DataFrame:
     return pd.DataFrame(x).astype("float32")
 
 
-def network_tables(hours: Hours) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """What the network reads before scaling: the past (one row an hour) and the forecast rain."""
-    level, rain, forecast = hours.level, hours.rain, hours.forecast
-    river, mean = level[MAIN], rain.mean(axis=1)
-    past = {
-        "river": river,
-        "river_change": river.diff(),
-        "rain": _root(mean),
-        "rain_max": _root(rain.max(axis=1)),
-        "rain_median": _root(rain.median(axis=1)),
-        "soak5": _soak(mean, 5),
-        "soak20": _soak(mean, 20),
-    }
-    for code in level.columns:
-        if code != MAIN:
-            past[code] = _over_usual(level[code])
-            past[f"{code}_change"] = level[code].diff()
-    ahead = {}
-    for zone in ("near", "far"):
-        expected, worst = _zone(forecast, zone)
-        past[f"forecast_{zone}"] = _root(expected)
-        ahead[zone] = _root(expected)
-        ahead[f"{zone}_max"] = _root(worst)
-    return pd.DataFrame(past), pd.DataFrame(ahead)
-
-
-def scale(
-    past: pd.DataFrame, ahead: pd.DataFrame, scaling: dict[str, dict[str, float]]
-) -> tuple[Floats, Floats]:
-    """Scaled arrays. Each column of the past gets a twin that says whether the value was known."""
-    z = ((past - pd.Series(scaling["mean"])) / pd.Series(scaling["std"]))[past.columns].clip(-6, 8)
-    known = z.notna().to_numpy(np.float32)
-    values = np.concatenate([z.fillna(0).to_numpy(np.float32), known], axis=1)
-    rain = (ahead / pd.Series(scaling["ahead"]))[ahead.columns].fillna(0).to_numpy(np.float32)
-    return values, rain
-
-
 def _over_usual(level: pd.Series) -> pd.Series:
     return level - level.rolling(1440, min_periods=240).median()
 
@@ -110,7 +68,3 @@ def _zone(forecast: pd.DataFrame, zone: str) -> tuple[pd.Series, pd.Series]:
 
 def _ahead(rain: pd.Series, steps: range) -> pd.Series:
     return sum((rain.shift(-k) for k in steps), start=pd.Series(0.0, rain.index))
-
-
-def _root(rain: pd.Series) -> pd.Series:
-    return np.sqrt(rain.clip(lower=0))

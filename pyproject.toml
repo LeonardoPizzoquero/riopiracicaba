@@ -1,12 +1,12 @@
 [project]
 name = "riopiracicaba"
-version = "0.1.0"
+version = "0.2.0"
 description = "Level of the Piracicaba river (Brazil) 6 and 12 hours ahead, from public gauges and rain forecasts, logged every hour before the fact. An experiment, not an official warning. Library, CLI and MCP server."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = ["lightgbm>=4.5", "numpy>=2.0", "onnxruntime>=1.20", "pandas>=2.2", "tzdata; sys_platform == 'win32'"]
-keywords = ["flood-forecasting", "hydrology", "river", "piracicaba", "brazil", "time-series", "lightgbm", "deep-learning", "mcp", "ai-agents"]
+dependencies = ["lightgbm>=4.5", "numpy>=2.0", "pandas>=2.2", "tzdata; sys_platform == 'win32'"]
+keywords = ["flood-forecasting", "hydrology", "river", "piracicaba", "brazil", "time-series", "lightgbm", "mcp", "ai-agents"]
 authors = [{ name = "Leonardo Pizzoquero" }]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -71,7 +71,7 @@ module = ["riopiracicaba.mcp_server"]
 disallow_untyped_decorators = false
 
 [[tool.mypy.overrides]]
-module = ["lightgbm.*", "onnxruntime.*", "pandas.*"]
+module = ["lightgbm.*", "pandas.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
