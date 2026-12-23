@@ -20,6 +20,7 @@ import {
   statusOf,
 } from './river.ts';
 import { startScene } from './scene.ts';
+import { countVisits } from './visits.ts';
 
 /** `VITE_LIVE` points to another folder, to try the page with made-up days. */
 const BASE: string =
@@ -132,5 +133,6 @@ function failed() {
   find('previsao').textContent = 'Verifique a conexão ou tente de novo em alguns minutos.';
 }
 
+countVisits();
 void refresh().catch(failed);
 setInterval(() => void refresh().catch(() => undefined), EVERY);
