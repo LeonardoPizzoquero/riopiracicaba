@@ -8,8 +8,8 @@ import pytest
 
 from conftest import END, made_up_forecast, made_up_readings
 from riopiracicaba.clean import Hours, hourly_rain, plausible, silence_broken_rain, to_hours
-from riopiracicaba.inputs import network_tables, pace, tree_inputs
-from riopiracicaba.stations import LEVEL_GAUGES, MAIN
+from riopiracicaba.inputs import pace, tree_inputs
+from riopiracicaba.stations import LEVEL_GAUGES, MAIN, UPSTREAM
 
 
 def series(values: list[float], freq: str = "15min") -> pd.Series:
@@ -56,6 +56,7 @@ def test_other_gauges_are_held_back_by_their_delay(readings: dict[str, pd.DataFr
     table = to_hours(readings, made_up_forecast(index), index).level
     assert table[MAIN][END] == readings[MAIN]["level"][END]
     assert table["62690500"][END] == readings["62690500"]["level"][END - pd.Timedelta("1h")]
+    assert table[UPSTREAM][END] == readings[UPSTREAM]["level"][END]
     assert table["62693000"][END] == readings["62693000"]["level"][END - pd.Timedelta("3h")]
 
 
@@ -69,7 +70,6 @@ def test_inputs_do_not_look_at_the_future(hours: Hours, horizon: int) -> None:
         changed[name] = table
     after = replace(hours, **changed)
     pd.testing.assert_frame_equal(tree_inputs(hours, horizon)[:END], tree_inputs(after, horizon)[:END])
-    pd.testing.assert_frame_equal(network_tables(hours)[0][:END], network_tables(after)[0][:END])
 
 
 def test_the_pace_is_damped_and_limited() -> None:

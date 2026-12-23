@@ -20,7 +20,8 @@ def made_up_readings(end: pd.Timestamp = END, days: int = 100) -> dict[str, pd.D
     flood = 3.2 * np.exp(-(((age - 6) / 12) ** 2))
     tables = {}
     for i, gauge in enumerate(GAUGES):
-        level = 1.5 + 0.1 * i + 0.1 * np.sin(age / 40) + flood + draw.normal(0, 0.005, len(times))
+        base = 1.5 + 0.1 * i if (gauge.lowest or 0) < 5 else gauge.lowest + 2
+        level = base + 0.1 * np.sin(age / 40) + flood + draw.normal(0, 0.005, len(times))
         rain = np.where((age > 8) & (age < 20), draw.exponential(0.8, len(times)), 0.0)
         tables[gauge.code] = pd.DataFrame({"level": level, "rain": rain}, index=times)
     return tables
@@ -52,6 +53,7 @@ def record() -> dict:
         "model": "test",
         "level": 3.9,
         "pace": {"6": 4.6, "12": 5.2},
+        "set": "full",
         "silent_gauges": [],
         "day_old": said,
         "fresh": {**said, "6": 4.5},

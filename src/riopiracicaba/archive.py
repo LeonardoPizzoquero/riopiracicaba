@@ -9,12 +9,15 @@ from pathlib import Path
 import pandas as pd
 
 from riopiracicaba.sources import SourceError, ana_readings, state_readings
-from riopiracicaba.stations import GAUGES, MAIN, RUA_DO_PORTO
+from riopiracicaba.stations import ANA_GAUGES, GAUGES, MAIN, RUA_DO_PORTO, STATE_GAUGES
 
 HISTORY_DAYS = 130
 """The slowest inputs are the median level of the last 60 days and the rain of the last months."""
 RECENT_DAYS = 3
 """These days are always downloaded again, because late readings may still arrive."""
+USUAL_DAYS = 62
+"""History that a gauge of the state needs: its usual level is a median of 60 days."""
+STATE_NUMBERS = [g.level_id for g in STATE_GAUGES if g.level_id is not None]
 NUMBERS = [n for g in GAUGES for n in (g.level_id, g.rain_id) if n is not None] + [RUA_DO_PORTO]
 
 
@@ -39,13 +42,37 @@ def _stack(parts: dict[int, pd.Series]) -> pd.Series:
 def history(first: dt.date, last: dt.date) -> pd.Series:
     """Months of readings from ANA, under the numbers that the state network gives to the same gauges."""
     parts = {}
-    for gauge in GAUGES:
+    for gauge in ANA_GAUGES:
         table = ana_readings(gauge.code, first, last)
         if gauge.level_id is not None:
             parts[gauge.level_id] = table["level"].dropna() * 100
         if gauge.rain_id is not None:
             parts[gauge.rain_id] = table["rain"].dropna()
     return _stack(parts)
+
+
+def by_day(numbers: list[int], first: dt.date, last: dt.date) -> list[pd.Series]:
+    """Readings of the state network, one day a request, which is what it answers fastest."""
+    days = [first + dt.timedelta(days=n) for n in range((last - first).days + 1)]
+    return [_stack(state_readings(numbers, day, day)) for day in days]
+
+
+def newest(first: dt.date, today: dt.date) -> list[pd.Series]:
+    """The newest days from the state network or, if it is down, from ANA."""
+    try:
+        return by_day(NUMBERS, first, today + dt.timedelta(days=1))  # its days are in UTC, which is ahead
+    except SourceError:
+        return [history(first, today)]
+
+
+def usual_levels(kept: pd.Series, before: dt.date) -> list[pd.Series]:
+    """The past of the gauges of the state, asked only when the file has none of them."""
+    if kept.index.get_level_values("number").isin(STATE_NUMBERS).any():
+        return []
+    try:
+        return by_day(STATE_NUMBERS, before - dt.timedelta(days=USUAL_DAYS), before - dt.timedelta(days=1))
+    except SourceError:
+        return []  # the model has trees for this case
 
 
 def update(path: Path, now: dt.datetime) -> pd.Series:
@@ -64,11 +91,9 @@ def update(path: Path, now: dt.datetime) -> pd.Series:
         try:
             kept, start = history(oldest, recent), recent
         except SourceError:
-            """The state network has it too: one day a request, which is what it answers fastest."""
-    parts = [kept]
-    while start <= today + dt.timedelta(days=1):  # its days are in UTC, which is ahead
-        parts.append(_stack(state_readings(NUMBERS, start, start)))
-        start += dt.timedelta(days=1)
+            """The state network has it too."""
+    past = usual_levels(kept, start) if len(kept) else []
+    parts = [kept, *past, *newest(start, today)]
     parts = [part for part in parts if len(part)]
     if not parts:
         raise SourceError("the state network has no readings")

@@ -10,9 +10,10 @@ import pytest
 
 from riopiracicaba import archive, sources
 from riopiracicaba.sources import SourceError, download, parse_ana, parse_forecast, parse_state
-from riopiracicaba.stations import FAR, FORECAST_COLUMNS, MAIN, NEAR, RUA_DO_PORTO
+from riopiracicaba.stations import FAR, FORECAST_COLUMNS, MAIN, NEAR, RUA_DO_PORTO, UPSTREAM
 
 NOW = dt.datetime(2026, 3, 10, 12, 35)
+MAIN_NUMBER = 14575
 
 
 def test_the_answer_of_ana() -> None:
@@ -94,7 +95,10 @@ class Network:
 
     def __init__(self, monkeypatch: pytest.MonkeyPatch, ana: bool = True) -> None:
         self.days: list[dt.date] = []
+        self.past: list[dt.date] = []
+        """Days asked only for the gauges of the state."""
         self.ana = ana
+        self.state = True
         self.now = NOW
         monkeypatch.setattr(archive, "ana_readings", self.months)
         monkeypatch.setattr(archive, "state_readings", self.day)
@@ -105,7 +109,12 @@ class Network:
         return pd.DataFrame({"level": 2.0, "rain": 0.0}, index=pd.date_range(first, last, freq="6h"))
 
     def day(self, numbers: list[int], first: dt.date, last: dt.date) -> dict[int, pd.Series]:
-        self.days.append(first)
+        if not self.state:
+            raise SourceError("down")
+        if MAIN_NUMBER in numbers:
+            self.days.append(first)
+        else:
+            self.past.append(first)
         times = pd.date_range(first, periods=4, freq="6h")
         return {n: pd.Series(250.0, times[times <= pd.Timestamp(self.now)]) for n in numbers}
 
@@ -116,7 +125,10 @@ def test_months_come_from_ana_and_the_newest_days_from_the_state(
     network, path = Network(monkeypatch), tmp_path / "x" / "readings.csv.gz"
     table = archive.update(path, NOW)
     assert network.days == [dt.date(2026, 3, d) for d in (8, 9, 10, 11)]
+    assert len(network.past) == archive.USUAL_DAYS
+    assert max(network.past) < min(network.days)
     again = archive.update(path, NOW)
+    assert len(network.past) == archive.USUAL_DAYS, "the past of the state gauges is asked once"
     assert set(again.index) >= set(table.index)
     level = archive.by_gauge(again)[MAIN]["level"]
     assert level.iloc[0] == 2.0
@@ -138,6 +150,22 @@ def test_the_state_covers_for_ana(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     network = Network(monkeypatch, ana=False)
     archive.update(tmp_path / "readings.csv.gz", NOW)
     assert len(network.days) == archive.HISTORY_DAYS + 2
+
+
+def test_ana_covers_for_the_state(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    network, path = Network(monkeypatch), tmp_path / "readings.csv.gz"
+    archive.update(path, NOW - dt.timedelta(days=1))
+    network.state = False
+    tables = archive.by_gauge(archive.update(path, NOW))
+    assert tables[MAIN]["level"].index.max() == pd.Timestamp("2026-03-10")
+    assert tables[UPSTREAM]["level"].index.max() < pd.Timestamp("2026-03-08")
+
+
+def test_without_the_state_from_the_start(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    Network(monkeypatch).state = False
+    tables = archive.by_gauge(archive.update(tmp_path / "readings.csv.gz", NOW))
+    assert len(tables[MAIN])
+    assert tables[UPSTREAM].empty
 
 
 def test_no_readings_at_all(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

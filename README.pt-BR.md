@@ -5,7 +5,7 @@
 O nível do rio Piracicaba, na cidade de Piracicaba (SP), **6 e 12 horas à frente**. A cada hora, uma previsão é calculada
 com sensores públicos e previsões de chuva, e gravada aqui antes de o rio responder.
 
-> **Isto é um experimento, não um alerta oficial.** Ele já previu subidas tarde demais e baixas demais. Em perigo, siga a
+> **Isto é um experimento, não um alerta oficial.** Ele pode se atrasar ou prever baixo quando o rio sobe. Em perigo, siga a
 > Defesa Civil: telefone **199**.
 
 ![O rio nos últimos 3 dias e a previsão para as próximas 12 horas](https://raw.githubusercontent.com/LeonardoPizzoquero/riopiracicaba/live/latest.svg)
@@ -14,35 +14,42 @@ Para acompanhar pelo celular, há uma [página](https://riopiracicaba.leonardopi
 
 ## Resultados
 
-**Ele não passou no teste final.** O modelo foi congelado com dados até setembro de 2026, e o período de outubro a
-dezembro (três cheias) foi aberto uma única vez. A regra, escrita antes, pedia erros pelo menos 20% menores que os do
-melhor método simples nos dois prazos.
+**A versão 2 está ao vivo desde 22 de dezembro de 2026 e ainda não foi comprovada.** Ela é julgada de **janeiro a março
+de 2027**, por [uma regra](docs/live-test.md) escrita antes.
 
-| Erro médio com o rio acima de 3,50 m | Melhor método simples | Modelo | Diferença |
+Até lá, só há números de desenvolvimento: cada temporada de chuva de 2016 a 2026, prevista por um modelo que não a viu.
+Essas temporadas ajudaram a escolher as entradas, então espere menos no uso real.
+
+| Erro médio com o rio acima de 3,50 m | Melhor método simples | Versão 2 | Diferença |
 |---|---|---|---|
-| 6 horas antes | 0,203 m | **0,168 m** | −17% (precisava de −20%) |
-| 12 horas antes | 0,451 m | **0,344 m** | −24% |
+| 6 horas antes | 0,238 m | **0,145 m** | −39% |
+| 12 horas antes | 0,480 m | **0,303 m** | −37% |
 
-O aviso, "o rio pode passar de 4,70 m nas próximas 12 horas", veio antes das três cheias:
+O aviso, "o rio pode passar de 4,70 m nas próximas 12 horas", veio antes das 10 cheias do período: metade com 6 horas de
+antecedência ou mais, e duas com só 2 horas. Deu 1 ou 2 alarmes falsos por ano.
 
-| Cheia | Antecedência |
-|---|---|
-| 25 de outubro de 2026 | 5 horas |
-| 25 de novembro de 2026 | 5 horas |
-| 7 de dezembro de 2026 | 3 horas |
+**O que mudou:** oito sensores da rede do Estado, sobretudo o de Santa Bárbara d'Oeste, onde a água passa de 4 a 5 horas
+antes da cidade. Se ele parar, outro conjunto de árvores assume:
 
-Foram 2 alarmes falsos, contra 4 do método simples. No uso real a antecedência é menor, porque as leituras chegam
-atrasadas. O modelo que roda ao vivo foi treinado de novo até 22 de dezembro de 2026 e está sendo julgado de **janeiro a
-março de 2027**: [a regra](docs/live-test.md) já está escrita.
+| Sensores que respondem | 6 horas | 12 horas |
+|---|---|---|
+| Todos | −39% | −37% |
+| Sem Santa Bárbara d'Oeste | −27% | −30% |
+| Sem a rede do Estado | −17% | −24% |
+
+### A versão 1 não passou no teste final
+
+Ela foi congelada com dados até setembro de 2026, e o período de outubro a dezembro (três cheias) foi aberto uma única
+vez. A regra pedia erros pelo menos 20% menores que os do melhor método simples nos dois prazos. Ela fez **−17% em 6
+horas** e −24% em 12, com avisos 5, 5 e 3 horas antes das cheias e 2 alarmes falsos.
 
 <p>
-<img src="docs/december-2026.png" width="49%" alt="A cheia de dezembro de 2026: o rio chega a 6,30 m, e a previsão de 6 horas antes acompanha com cerca de 3 horas de atraso na subida">
+<img src="docs/december-2026.png" width="49%" alt="A cheia de dezembro de 2026: o rio chega a 6,30 m, e a previsão da versão 1, feita 6 horas antes, acompanha com cerca de 3 horas de atraso na subida">
 <img src="docs/rain-forecast.png" width="49%" alt="Chuva nas 24 horas antes de cada cheia: prevista 16, 16 e 21 mm; medida 56, 37 e 52 mm">
 </p>
 
-**Por que ele se atrasa:** a chuva. Nas 24 horas antes de cada cheia, as previsões do dia anterior deram menos da metade
-do que caiu. A água leva só de 3 a 7 horas para descer de Americana, então, além disso, o rio depende de chuva que ainda
-não caiu.
+A previsão de chuva deu menos da metade do que caiu. Mas mesmo uma previsão perfeita ajudaria pouco em 6 horas (de −18%
+para −24%, por temporada): o que faltava era, sobretudo, a água que já estava a caminho.
 
 ## Uso
 
@@ -52,20 +59,21 @@ riopiracicaba now          # a previsão; --json mostra todos os números
 riopiracicaba mcp          # serve a previsão para agentes de IA
 ```
 
-No Mac, o LightGBM também precisa de `brew install libomp`. Cada previsão leva cerca de meio minuto, quase tudo esperando os serviços públicos. Para agentes, há um
+No Mac, o LightGBM também precisa de `brew install libomp`. A primeira previsão leva uns 2 minutos, para baixar os últimos meses; as seguintes, uns 15 segundos. Para agentes, há um
 [`llms.txt`](llms.txt) e uma [skill](skills/riopiracicaba/SKILL.md).
 
 ## Como funciona
 
-1. **Leituras** de 7 sensores de nível e 7 de chuva, limpas só com o que já tinha chegado naquela hora.
+1. **Leituras** de 15 sensores de nível e 7 de chuva, limpas só com o que já tinha chegado naquela hora.
 2. **Previsões de chuva** de três modelos de clima (ECMWF, GFS e ICON) em 8 pontos da bacia.
-3. **Dois modelos somados**: árvores de decisão (60%) e uma rede neural (40%), que lê os últimos 5 dias e percorre a chuva
-   prevista. Sozinho, cada um foi pior que a soma.
-4. **Um terceiro modelo** estima uma altura que o rio não deve passar 9 em cada 10 vezes. Quando ela chega a 4,70 m, sai o
-   aviso. Com o rio alto ele confia demais em si: acertou 71% das vezes.
+3. **Árvores de decisão** aprendem quanto o nível vai mudar. São três conjuntos, e cada hora usa o que combina com os
+   sensores que responderam.
+4. **Outras árvores** estimam uma altura que o rio não deve passar 9 em cada 10 vezes. Quando ela chega a 4,70 m, sai o
+   aviso.
 
-Um agente também propôs 42 versões das entradas com o [evolab](https://github.com/LeonardoPizzoquero/evolab). Nenhuma foi
-melhor que a primeira, então nenhuma é usada.
+**O que não ajudou**, e não é usado: uma rede neural, oito sensores de chuva perto da cidade, previsões de chuva mais
+novas, outros ajustes das árvores e 42 versões das entradas propostas por um agente com o
+[evolab](https://github.com/LeonardoPizzoquero/evolab).
 
 As fontes e os problemas delas estão em [docs/data.md](docs/data.md) (em inglês).
 

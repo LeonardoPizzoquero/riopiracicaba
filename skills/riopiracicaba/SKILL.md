@@ -10,5 +10,5 @@ description: Read the experimental forecast of the Piracicaba river (Piracicaba,
 2. Check `hour`. If the reading is more than 3 hours old, say so before anything else.
 3. Tell the level now, in 6 and in 12 hours (`day_old`), and `high12`, the height it should not pass.
 4. **Always say that it is an experiment, not an official warning**, and give the phone of Defesa Civil: 199.
-5. Never say that someone is safe because there is no warning. The forecast tends to be late when the river rises, and it
+5. Never say that someone is safe because there is no warning. The forecast can be late when the river rises, and it
    does not cover streams such as Córrego Morumbi and Piracicamirim.

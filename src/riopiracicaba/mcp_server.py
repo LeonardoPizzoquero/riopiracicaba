@@ -18,7 +18,8 @@ mcp = MCPServer("riopiracicaba")
 @mcp.tool(structured_output=True)
 def river_forecast() -> dict[str, Any]:
     """Level of the Piracicaba river in the city of Piracicaba (SP, Brazil) now and in 6 and 12 hours, in
-    metres, with a warning when it may pass the overflow level in the next 12 hours. Takes about 20 seconds.
+    metres, with a warning when it may pass the overflow level in the next 12 hours. Takes about
+    15 seconds, and 2 minutes the first time.
 
     This is an experiment and NOT an official warning: it has missed the start of floods and gives a few
     hours of notice at best. Always say so, and send people in danger to Defesa Civil (phone 199)."""
