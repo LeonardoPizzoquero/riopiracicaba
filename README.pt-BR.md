@@ -48,8 +48,8 @@ horas** e −24% em 12, com avisos 5, 5 e 3 horas antes das cheias e 2 alarmes f
 <img src="docs/rain-forecast.png" width="49%" alt="Chuva nas 24 horas antes de cada cheia: prevista 16, 16 e 21 mm; medida 56, 37 e 52 mm">
 </p>
 
-A previsão de chuva deu menos da metade do que caiu. Mas nem uma previsão perfeita bastaria em 6 horas: o que faltava era
-a água que já estava a caminho.
+A previsão de chuva deu menos da metade do que caiu. Mas mesmo uma previsão perfeita ajudaria pouco em 6 horas (de −18%
+para −24%, por temporada): o que faltava era, sobretudo, a água que já estava a caminho.
 
 ## Uso
 

@@ -51,8 +51,8 @@ warnings 5, 5 and 3 hours before the floods and 2 false alarms.
 <img src="docs/rain-forecast.en.png" width="49%" alt="Rain in the 24 hours before each flood: forecast 16, 16 and 21 mm; measured 56, 37 and 52 mm">
 </p>
 
-The rain forecast said less than half of what fell. But even a perfect one would not have been enough at 6 hours: what
-was missing was the water already on its way.
+The rain forecast said less than half of what fell. But even a perfect one would have helped little at 6 hours (from
+−18% to −24%, by season): what was missing was mostly the water already on its way.
 
 ## Use
 
