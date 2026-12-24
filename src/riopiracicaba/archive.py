@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from riopiracicaba.sources import SourceError, ana_readings, state_readings
-from riopiracicaba.stations import ANA_GAUGES, GAUGES, MAIN, RUA_DO_PORTO, STATE_GAUGES
+from riopiracicaba.stations import ANA_GAUGES, GAUGES, MAIN, RUA_DO_PORTO, STATE_GAUGES, Gauge
 
 HISTORY_DAYS = 130
 """The slowest inputs are the median level of the last 60 days and the rain of the last months."""
@@ -44,13 +44,29 @@ def _stack(parts: dict[int, pd.Series]) -> pd.Series:
 
 def history(first: dt.date, last: dt.date) -> pd.Series:
     """Months of readings from ANA, under the numbers that the state network gives to the same gauges."""
-    parts = {}
+    parts: dict[int, pd.Series] = {}
     for gauge in ANA_GAUGES:
-        table = ana_readings(gauge.code, first, last)
-        if gauge.level_id is not None:
-            parts[gauge.level_id] = table["level"].dropna() * 100
-        if gauge.rain_id is not None:
-            parts[gauge.rain_id] = table["rain"].dropna()
+        parts |= _numbered(gauge, ana_readings(gauge.code, first, last))
+    return _stack(parts)
+
+
+def _numbered(gauge: Gauge, table: pd.DataFrame) -> dict[int, pd.Series]:
+    parts = {}
+    if gauge.level_id is not None:
+        parts[gauge.level_id] = table["level"].dropna() * 100
+    if gauge.rain_id is not None:
+        parts[gauge.rain_id] = table["rain"].dropna()
+    return parts
+
+
+def from_ana_while_it_answers(first: dt.date, last: dt.date) -> pd.Series:
+    """What ANA has of these days, the main river first. It stops at the first gauge without an answer."""
+    parts: dict[int, pd.Series] = {}
+    for gauge in sorted(ANA_GAUGES, key=lambda g: g.code != MAIN):
+        try:
+            parts |= _numbered(gauge, ana_readings(gauge.code, first, last, tries=1))
+        except SourceError:
+            break
     return _stack(parts)
 
 
@@ -80,10 +96,7 @@ def newest(first: dt.date, now: dt.datetime) -> list[pd.Series]:
         return [history(first, today)]
     if not is_late(days, now):
         return days
-    try:
-        recent = history(max(first, today - dt.timedelta(days=1)), today)
-    except SourceError:
-        return days
+    recent = from_ana_while_it_answers(max(first, today - dt.timedelta(days=1)), today)
     return [recent, *days]  # where both have a reading, the last one stays
 
 

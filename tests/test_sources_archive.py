@@ -99,12 +99,13 @@ class Network:
         """Days asked only for the gauges of the state."""
         self.ana = ana
         self.state = True
+        self.only_main = False
         self.now = NOW
         monkeypatch.setattr(archive, "ana_readings", self.months)
         monkeypatch.setattr(archive, "state_readings", self.day)
 
-    def months(self, code: str, first: dt.date, last: dt.date) -> pd.DataFrame:
-        if not self.ana:
+    def months(self, code: str, first: dt.date, last: dt.date, tries: int = 2) -> pd.DataFrame:
+        if not self.ana or (self.only_main and code != MAIN):
             raise SourceError("down")
         return pd.DataFrame({"level": 2.0, "rain": 0.0}, index=pd.date_range(first, last, freq="6h"))
 
@@ -168,6 +169,9 @@ def test_ana_fills_in_when_the_state_is_late(monkeypatch: pytest.MonkeyPatch, tm
     level = archive.by_gauge(archive.update(path, NOW))[MAIN]["level"]
     assert level[pd.Timestamp("2026-03-10")] == 2.0, "the newest reading is ANA's"
     assert level[pd.Timestamp("2026-03-09 00:00")] == 2.5, "the state has the last word on the hours it has"
+    network.only_main = True
+    level = archive.by_gauge(archive.update(path, NOW))[MAIN]["level"]
+    assert level.index.max() == pd.Timestamp("2026-03-10"), "the main river is enough"
     network.ana = False
     level = archive.by_gauge(archive.update(path, NOW))[MAIN]["level"]
     assert level.index.max() < pd.Timestamp("2026-03-10")
