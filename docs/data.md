@@ -20,6 +20,8 @@ from. ANA asks for credit when its data is used. The free service of Open-Meteo 
   model does not use it, and has backup trees for the day when the state gauges stop.
 - **The water is seen before it arrives.** The river at Santa Bárbara d'Oeste moves 4 to 5 hours before the city, in every
   year since 2016, and its readings arrive in about 10 minutes.
+- **The state network can be late.** On the night of 23 December 2026 it stopped at 20:30, for every gauge, while ANA
+  went on. When its newest reading of the main river is more than 2 hours old, the program asks ANA as well.
 - **The state network answers one day at a time.** Longer requests, or more than 8 gauges in one, fail or take minutes.
 - **Broken readings are common** (one said 2,621 m). `clean.py` drops them using only what was known at the time.
 - **Before 2024 nobody kept the forecasts**, so ERA5 stands in for them in training. It is about as close to the gauges

@@ -158,10 +158,6 @@ h1 {
   line-height: 1.25;
   text-shadow: 0 0 10px rgb(20 16 4 / 0.9);
 }
-[data-status='stale'] .cena canvas,
-[data-status='stale'] .margem {
-  filter: grayscale(0.85);
-}
 
 .fundo {
   padding: 0 clamp(1.1rem, 4vw, 3.5rem);

@@ -161,6 +161,18 @@ def test_ana_covers_for_the_state(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     assert tables[UPSTREAM]["level"].index.max() < pd.Timestamp("2026-03-08")
 
 
+def test_ana_fills_in_when_the_state_is_late(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    network, path = Network(monkeypatch), tmp_path / "readings.csv.gz"
+    archive.update(path, NOW)
+    network.now = NOW - dt.timedelta(days=1)
+    level = archive.by_gauge(archive.update(path, NOW))[MAIN]["level"]
+    assert level[pd.Timestamp("2026-03-10")] == 2.0, "the newest reading is ANA's"
+    assert level[pd.Timestamp("2026-03-09 00:00")] == 2.5, "the state has the last word on the hours it has"
+    network.ana = False
+    level = archive.by_gauge(archive.update(path, NOW))[MAIN]["level"]
+    assert level.index.max() < pd.Timestamp("2026-03-10")
+
+
 def test_without_the_state_from_the_start(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     Network(monkeypatch).state = False
     tables = archive.by_gauge(archive.update(tmp_path / "readings.csv.gz", NOW))
