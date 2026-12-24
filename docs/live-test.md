@@ -38,6 +38,10 @@ On the rainy seasons of 2016 to 2026, each one hidden from the training, version
 (12 hours) lower than the rival. Those seasons helped to choose its inputs, so the real gain should be smaller. If it
 stays above 20%, the model passes. It would probably fail at 6 hours if the state network stopped for most of a flood.
 
+## Changes before the test
+
+- 23 December 2026: ANA is asked too when the state network is more than 2 hours late. The model did not change.
+
 ## Changes during the test
 
 None.
