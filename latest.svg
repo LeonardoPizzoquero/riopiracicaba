@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-label="Rio Piracicaba a 2,36 m em 31/12 às 11h. Previsto: 2,27 m em 6 h e 2,24 m em 12 h."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-label="Rio Piracicaba a 2,35 m em 31/12 às 12h. Previsto: 2,22 m em 6 h e 2,14 m em 12 h."><style>
 .bg{fill:#ffffff}.ink{fill:#191919}.sec{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
 .limit{stroke:#666666;stroke-width:1.5;stroke-dasharray:6 4}
 .river{stroke:#257de0;fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
@@ -11,33 +11,33 @@ text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
 .next{stroke:#e76624}.dot{fill:#e76624;stroke:#191919}.range{fill:#e76624;opacity:.2}}
 </style>
 <rect class="bg" width="860" height="470" rx="10"/>
-<text x="24" y="38" class="ink title" text-anchor="start">Rio Piracicaba: 2,36 m</text>
-<text x="24" y="62" class="sec" text-anchor="start">Leitura de 31/12, 11h. Previsto: 2,27 m em 6 h e 2,24 m em 12 h.</text>
+<text x="24" y="38" class="ink title" text-anchor="start">Rio Piracicaba: 2,35 m</text>
+<text x="24" y="62" class="sec" text-anchor="start">Leitura de 31/12, 12h. Previsto: 2,22 m em 6 h e 2,14 m em 12 h.</text>
 <line class="river" x1="24" x2="46" y1="90" y2="90"/>
 <text x="54" y="95" class="ink" text-anchor="start">Rio medido</text>
 <line class="next" x1="150" x2="172" y1="90" y2="90"/>
 <text x="180" y="95" class="ink" text-anchor="start">Previsão</text>
 <rect class="range" x="262" y="82" width="22" height="16"/>
 <text x="292" y="95" class="ink" text-anchor="start">Pode chegar até aqui</text>
-<line class="grid" x1="56" x2="832" y1="379.4" y2="379.4"/>
-<text x="48" y="384.4" class="sec" text-anchor="end">2 m</text>
-<line class="grid" x1="56" x2="832" y1="300.9" y2="300.9"/>
-<text x="48" y="305.9" class="sec" text-anchor="end">3 m</text>
-<line class="grid" x1="56" x2="832" y1="222.3" y2="222.3"/>
-<text x="48" y="227.3" class="sec" text-anchor="end">4 m</text>
-<line class="grid" x1="56" x2="832" y1="143.7" y2="143.7"/>
-<text x="48" y="148.7" class="sec" text-anchor="end">5 m</text>
-<text x="172.0" y="414" class="sec" text-anchor="middle">29/12</text>
-<text x="386.0" y="414" class="sec" text-anchor="middle">30/12</text>
-<text x="600.1" y="414" class="sec" text-anchor="middle">31/12</text>
-<text x="814.2" y="414" class="sec" text-anchor="middle">01/01</text>
+<line class="grid" x1="56" x2="832" y1="372.2" y2="372.2"/>
+<text x="48" y="377.2" class="sec" text-anchor="end">2 m</text>
+<line class="grid" x1="56" x2="832" y1="295.9" y2="295.9"/>
+<text x="48" y="300.9" class="sec" text-anchor="end">3 m</text>
+<line class="grid" x1="56" x2="832" y1="219.6" y2="219.6"/>
+<text x="48" y="224.6" class="sec" text-anchor="end">4 m</text>
+<line class="grid" x1="56" x2="832" y1="143.3" y2="143.3"/>
+<text x="48" y="148.3" class="sec" text-anchor="end">5 m</text>
+<text x="163.0" y="414" class="sec" text-anchor="middle">29/12</text>
+<text x="377.1" y="414" class="sec" text-anchor="middle">30/12</text>
+<text x="591.2" y="414" class="sec" text-anchor="middle">31/12</text>
+<text x="805.2" y="414" class="sec" text-anchor="middle">01/01</text>
 <line class="axis" x1="56" x2="832" y1="392" y2="392"/>
-<line class="limit" x1="56" x2="832" y1="167.3" y2="167.3"/>
-<text x="62" y="160.3" class="sec" text-anchor="start">Transborda, segundo a imprensa: 4,70 m</text>
-<polygon class="range" points="698.2,351.1 805.2,350.4 805.2,360.6"/>
-<polyline class="river" points="56.0,311.1 64.9,311.9 73.8,312.6 82.8,313.4 91.7,314.2 100.6,315.0 109.5,315.8 118.4,315.8 127.4,316.6 136.3,316.6 145.2,316.6 154.1,317.4 163.0,317.4 172.0,318.1 180.9,318.9 189.8,318.9 198.7,318.9 207.6,318.9 216.6,319.7 225.5,321.3 234.4,323.6 243.3,326.0 252.2,329.1 261.1,333.1 270.1,336.2 279.0,338.6 287.9,340.9 296.8,343.3 305.7,344.1 314.7,344.9 323.6,344.1 332.5,343.3 341.4,341.7 350.3,339.4 359.3,337.8 368.2,336.2 377.1,335.4 386.0,334.6 394.9,333.9 403.9,333.1 412.8,333.1 421.7,332.3 430.6,332.3 439.5,332.3 448.5,333.1 457.4,333.1 466.3,333.1 475.2,333.1 484.1,333.1 493.1,333.9 502.0,334.6 510.9,334.6 519.8,334.6 528.7,335.4 537.7,335.4 546.6,335.4 555.5,336.2 564.4,336.2 573.3,336.2 582.3,336.2 591.2,337.0 600.1,337.0 609.0,337.8 617.9,338.6 626.9,339.4 635.8,340.9 644.7,342.5 653.6,344.1 662.5,346.4 671.4,347.2 680.4,348.8 689.3,350.4 698.2,350.9"/><polyline class="next" points="698.2,351.1 751.7,358.2 805.2,360.6"/>
-<circle class="dot" cx="751.7" cy="358.2" r="5"/>
-<circle class="dot" cx="805.2" cy="360.6" r="5"/>
+<line class="limit" x1="56" x2="832" y1="166.2" y2="166.2"/>
+<text x="62" y="159.2" class="sec" text-anchor="start">Transborda, segundo a imprensa: 4,70 m</text>
+<polygon class="range" points="698.2,345.5 805.2,346.2 805.2,361.5"/>
+<polyline class="river" points="56.0,306.5 64.9,307.3 73.8,308.1 82.8,308.8 91.7,309.6 100.6,310.4 109.5,310.4 118.4,311.1 127.4,311.1 136.3,311.1 145.2,311.9 154.1,311.9 163.0,312.6 172.0,313.4 180.9,313.4 189.8,313.4 198.7,313.4 207.6,314.2 216.6,315.7 225.5,318.0 234.4,320.3 243.3,323.3 252.2,327.1 261.1,330.2 270.1,332.5 279.0,334.8 287.9,337.1 296.8,337.8 305.7,338.6 314.7,337.8 323.6,337.1 332.5,335.5 341.4,333.2 350.3,331.7 359.3,330.2 368.2,329.4 377.1,328.7 386.0,327.9 394.9,327.1 403.9,327.1 412.8,326.4 421.7,326.4 430.6,326.4 439.5,327.1 448.5,327.1 457.4,327.1 466.3,327.1 475.2,327.1 484.1,327.9 493.1,328.7 502.0,328.7 510.9,328.7 519.8,329.4 528.7,329.4 537.7,329.4 546.6,330.2 555.5,330.2 564.4,330.2 573.3,330.2 582.3,331.0 591.2,331.0 600.1,331.7 609.0,332.5 617.9,333.2 626.9,334.8 635.8,336.3 644.7,337.8 653.6,340.1 662.5,340.9 671.4,342.4 680.4,343.9 689.3,344.7 698.2,345.8"/><polyline class="next" points="698.2,345.5 751.7,355.4 805.2,361.5"/>
+<circle class="dot" cx="751.7" cy="355.4" r="5"/>
+<circle class="dot" cx="805.2" cy="361.5" r="5"/>
 <text x="24" y="442" class="sec" text-anchor="start">Experimento, não é alerta oficial. Em emergência, siga a Defesa Civil: 199.</text>
 <text x="24" y="460" class="sec" text-anchor="start">Dados: ANA e SP Águas (nível e chuva) e Open-Meteo (previsão de chuva).</text>
 </svg>
