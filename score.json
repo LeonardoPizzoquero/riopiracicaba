@@ -1,0 +1,21 @@
+{
+ "forecasts": 15,
+ "horizons": {
+  "6": {
+   "hours_of_high_water": 0
+  },
+  "12": {
+   "hours_of_high_water": 0
+  }
+ },
+ "warnings": {
+  "day_old": {
+   "notice_hours": {},
+   "false_alarms": []
+  },
+  "fresh": {
+   "notice_hours": {},
+   "false_alarms": []
+  }
+ }
+}
