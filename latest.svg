@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-label="Rio Piracicaba a 2,13 m em 02/01 às 00h. Previsto: 2,03 m em 6 h e 2,09 m em 12 h."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-label="Rio Piracicaba a 2,11 m em 02/01 às 01h. Previsto: 2,05 m em 6 h e 2,14 m em 12 h."><style>
 .bg{fill:#ffffff}.ink{fill:#191919}.sec{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
 .limit{stroke:#666666;stroke-width:1.5;stroke-dasharray:6 4}
 .river{stroke:#257de0;fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
@@ -11,33 +11,32 @@ text{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
 .next{stroke:#e76624}.dot{fill:#e76624;stroke:#191919}.range{fill:#e76624;opacity:.2}}
 </style>
 <rect class="bg" width="860" height="470" rx="10"/>
-<text x="24" y="38" class="ink title" text-anchor="start">Rio Piracicaba: 2,13 m</text>
-<text x="24" y="62" class="sec" text-anchor="start">Leitura de 02/01, 00h. Previsto: 2,03 m em 6 h e 2,09 m em 12 h.</text>
+<text x="24" y="38" class="ink title" text-anchor="start">Rio Piracicaba: 2,11 m</text>
+<text x="24" y="62" class="sec" text-anchor="start">Leitura de 02/01, 01h. Previsto: 2,05 m em 6 h e 2,14 m em 12 h.</text>
 <line class="river" x1="24" x2="46" y1="90" y2="90"/>
 <text x="54" y="95" class="ink" text-anchor="start">Rio medido</text>
 <line class="next" x1="150" x2="172" y1="90" y2="90"/>
 <text x="180" y="95" class="ink" text-anchor="start">Previsão</text>
 <rect class="range" x="262" y="82" width="22" height="16"/>
 <text x="292" y="95" class="ink" text-anchor="start">Pode chegar até aqui</text>
-<line class="grid" x1="56" x2="832" y1="364.6" y2="364.6"/>
-<text x="48" y="369.6" class="sec" text-anchor="end">2 m</text>
-<line class="grid" x1="56" x2="832" y1="290.7" y2="290.7"/>
-<text x="48" y="295.7" class="sec" text-anchor="end">3 m</text>
-<line class="grid" x1="56" x2="832" y1="216.7" y2="216.7"/>
-<text x="48" y="221.7" class="sec" text-anchor="end">4 m</text>
-<line class="grid" x1="56" x2="832" y1="142.8" y2="142.8"/>
-<text x="48" y="147.8" class="sec" text-anchor="end">5 m</text>
-<text x="56.0" y="414" class="sec" text-anchor="middle">30/12</text>
-<text x="270.1" y="414" class="sec" text-anchor="middle">31/12</text>
-<text x="484.1" y="414" class="sec" text-anchor="middle">01/01</text>
-<text x="698.2" y="414" class="sec" text-anchor="middle">02/01</text>
+<line class="grid" x1="56" x2="832" y1="366.0" y2="366.0"/>
+<text x="48" y="371.0" class="sec" text-anchor="end">2 m</text>
+<line class="grid" x1="56" x2="832" y1="291.6" y2="291.6"/>
+<text x="48" y="296.6" class="sec" text-anchor="end">3 m</text>
+<line class="grid" x1="56" x2="832" y1="217.2" y2="217.2"/>
+<text x="48" y="222.2" class="sec" text-anchor="end">4 m</text>
+<line class="grid" x1="56" x2="832" y1="142.9" y2="142.9"/>
+<text x="48" y="147.9" class="sec" text-anchor="end">5 m</text>
+<text x="261.1" y="414" class="sec" text-anchor="middle">31/12</text>
+<text x="475.2" y="414" class="sec" text-anchor="middle">01/01</text>
+<text x="689.3" y="414" class="sec" text-anchor="middle">02/01</text>
 <line class="axis" x1="56" x2="832" y1="392" y2="392"/>
-<line class="limit" x1="56" x2="832" y1="165.0" y2="165.0"/>
-<text x="62" y="158.0" class="sec" text-anchor="start">Transborda, segundo a imprensa: 4,70 m</text>
-<polygon class="range" points="698.2,355.0 805.2,337.3 805.2,358.0"/>
-<polyline class="river" points="56.0,322.5 64.9,321.7 73.8,321.0 82.8,321.0 91.7,320.3 100.6,320.3 109.5,320.3 118.4,321.0 127.4,321.0 136.3,321.0 145.2,321.0 154.1,321.0 163.0,321.7 172.0,322.5 180.9,322.5 189.8,322.5 198.7,323.2 207.6,323.2 216.6,323.2 225.5,324.0 234.4,324.0 243.3,324.0 252.2,324.0 261.1,324.7 270.1,324.7 279.0,325.4 287.9,326.2 296.8,326.9 305.7,328.4 314.7,329.9 323.6,331.4 332.5,333.6 341.4,334.3 350.3,335.8 359.3,337.3 368.2,338.0 377.1,339.5 386.0,340.2 394.9,342.5 403.9,343.9 412.8,345.4 421.7,347.6 430.6,348.4 439.5,349.1 448.5,349.1 457.4,349.8 466.3,349.8 475.2,349.8 484.1,349.8 493.1,349.8 502.0,349.8 510.9,350.6 519.8,350.6 528.7,350.6 537.7,350.6 546.6,350.6 555.5,350.6 564.4,350.6 573.3,351.3 582.3,351.3 591.2,351.3 600.1,352.1 609.0,352.1 617.9,352.1 626.9,352.8 635.8,352.8 644.7,353.5 653.6,353.5 662.5,353.5 671.4,353.5 680.4,353.5 689.3,354.3 698.2,355.0"/><polyline class="next" points="698.2,355.0 751.7,362.4 805.2,358.0"/>
-<circle class="dot" cx="751.7" cy="362.4" r="5"/>
-<circle class="dot" cx="805.2" cy="358.0" r="5"/>
+<line class="limit" x1="56" x2="832" y1="165.2" y2="165.2"/>
+<text x="62" y="158.2" class="sec" text-anchor="start">Transborda, segundo a imprensa: 4,70 m</text>
+<polygon class="range" points="698.2,357.8 805.2,345.9 805.2,355.6"/>
+<polyline class="river" points="56.0,322.8 64.9,322.1 73.8,322.1 82.8,321.4 91.7,321.4 100.6,321.4 109.5,322.1 118.4,322.1 127.4,322.1 136.3,322.1 145.2,322.1 154.1,322.8 163.0,323.6 172.0,323.6 180.9,323.6 189.8,324.3 198.7,324.3 207.6,324.3 216.6,325.1 225.5,325.1 234.4,325.1 243.3,325.1 252.2,325.8 261.1,325.8 270.1,326.6 279.0,327.3 287.9,328.0 296.8,329.5 305.7,331.0 314.7,332.5 323.6,334.7 332.5,335.5 341.4,337.0 350.3,338.5 359.3,339.2 368.2,340.7 377.1,341.4 386.0,343.7 394.9,345.1 403.9,346.6 412.8,348.9 421.7,349.6 430.6,350.4 439.5,350.4 448.5,351.1 457.4,351.1 466.3,351.1 475.2,351.1 484.1,351.1 493.1,351.1 502.0,351.8 510.9,351.8 519.8,351.8 528.7,351.8 537.7,351.8 546.6,351.8 555.5,351.8 564.4,352.6 573.3,352.6 582.3,352.6 591.2,353.3 600.1,353.3 609.0,353.3 617.9,354.1 626.9,354.1 635.8,354.8 644.7,354.8 653.6,354.8 662.5,354.8 671.4,354.8 680.4,355.6 689.3,356.3 698.2,357.6"/><polyline class="next" points="698.2,357.8 751.7,362.3 805.2,355.6"/>
+<circle class="dot" cx="751.7" cy="362.3" r="5"/>
+<circle class="dot" cx="805.2" cy="355.6" r="5"/>
 <text x="24" y="442" class="sec" text-anchor="start">Experimento, não é alerta oficial. Em emergência, siga a Defesa Civil: 199.</text>
 <text x="24" y="460" class="sec" text-anchor="start">Dados: ANA e SP Águas (nível e chuva) e Open-Meteo (previsão de chuva).</text>
 </svg>
